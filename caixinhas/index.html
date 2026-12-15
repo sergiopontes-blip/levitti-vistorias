@@ -170,6 +170,36 @@ table.t tr:last-child td{border-bottom:0}
 .rcard .ev div{font-size:10px;color:var(--mut);text-align:center;font-weight:600}
 .rsig{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:46px}
 .rsig div{border-top:1px solid #8a8f99;padding-top:6px;text-align:center;font-size:12px;color:var(--mut)}
+/* relatório: controles */
+.rctl{max-width:1000px;margin:0 auto 14px}.rctl .rbar{margin:14px 0 0}
+.rmods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rmods button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.rmods b{font-size:15px;color:var(--ink)}.rmods small{font-size:12px;color:var(--mut)}
+.rmods .on{border-color:var(--navy);background:#eef3fb}.rmods .on b{color:var(--navy)}
+.rfil{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:14px}.rfil label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:5px}
+.rseg{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px}.rseg button{border:0;background:none;border-radius:8px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--mut)}.rseg .on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.chip.rt.on{background:#eef3fb;border-color:var(--navy);color:var(--navy)}
+.rcomp{max-width:1000px;margin:14px auto 0}
+/* relatório: documento */
+.rlead{font-size:17px;margin:18px 0 4px}.rlead b{color:var(--navy)}
+.rep .hint{margin:4px 0}.rep td small{display:block;color:var(--mut);font-size:11.5px;margin-top:1px}
+.rep th.n,.rep td.n{text-align:right;white-space:nowrap}.rep th.c,.rep td.c{text-align:center;width:54px}
+.lt{color:var(--mut);font-size:12px}
+.rl tbody{break-inside:avoid}.rl td{vertical-align:top}
+.rep .rl .rcasa td{background:#eef3fb;padding:7px 8px;border-top:6px solid #fff}
+.rcasa div{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+.rcasa button,.rckh button{border:0;background:none;padding:0;font-size:15px;font-weight:800;color:var(--navy);text-align:left}
+.rcasa .qt{flex:1;font-size:12px;color:var(--mut);white-space:nowrap}.rcasa .pz{font-size:12px;white-space:nowrap}
+.cb{display:inline-block;width:14px;height:14px;border:1.5px solid #5b6270;border-radius:3px;vertical-align:-3px;background:#fff}.pz .cb{margin-right:5px}
+.sv{display:inline-block;border-radius:5px;padding:1px 7px;font-size:12px;font-weight:700;white-space:nowrap}
+.sv.cx{background:#e6ecf7;color:#023D83}.sv.pi{background:#fff0d9;color:#8a4b00}.sv.az{background:#dff3f1;color:#0f665f}
+.dzs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:10px 0 4px;align-items:flex-end}.dz{width:150px;break-inside:avoid}.dz.pl{width:190px}.dz svg{width:100%;height:auto;display:block}.dz span{display:block;text-align:center;font-size:10.5px;color:var(--mut);margin-top:3px}
+.rcs{break-inside:avoid;margin-bottom:14px}.rcs h4{margin:0;color:var(--navy);font-size:14px}
+.racor{break-inside:avoid}.racor .ln{border-bottom:1px solid #b9bfc9;padding:12px 0 4px;font-size:13px;color:var(--mut);min-height:34px}
+.rid{display:flex;gap:24px;margin:14px 0 6px}.rid span{flex:2;border-bottom:1px solid #b9bfc9;font-size:13px;color:var(--mut);padding:10px 0 4px}.rid span+span{flex:1}
+.rck{border-top:2px solid var(--navy);margin-top:18px;padding-top:8px}.rckh{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:baseline;break-after:avoid}.rckh span{font-size:12px;color:var(--mut)}
+.rk tr{break-inside:avoid}.rckb{display:flex;gap:18px;align-items:flex-start}.rckb table{flex:1;min-width:0}.rckb .dzs{flex:0 1 auto;max-width:44%;margin-top:4px;justify-content:flex-end}
+.rfalta{margin-top:20px}.rfalta p{margin:6px 0;font-size:13px}.rfalta .fl{display:flex;flex-wrap:wrap;gap:4px;align-items:center;break-inside:avoid}.fl b{width:18px;color:var(--navy)}.fl span{border:1px solid #b9bfc9;border-radius:4px;min-width:26px;text-align:center;font-size:12px;padding:1px 3px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:90;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .25s}
 .toast.hide{opacity:0;pointer-events:none}
 .dados{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;font-size:13px;color:var(--mut)}
@@ -216,7 +246,11 @@ table.par input{width:120px;text-align:right;border:1px solid var(--line);border
  .sync{padding:6px 9px}.sync span{max-width:74px;overflow:hidden;text-overflow:ellipsis}
  header{padding:8px 12px;gap:10px}header img{height:28px}header .t{padding-left:10px}header h1{font-size:14px}header small{font-size:11px}
  nav{position:fixed;left:0;right:0;bottom:0;border-radius:0;background:#fff;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;z-index:40}
- nav button{flex-direction:column;gap:2px;font-size:11px;padding:6px 12px}
+ nav button{flex-direction:column;gap:2px;font-size:11px;padding:6px 10px;white-space:nowrap}
+ .rmods button{padding:10px}.rmods b{font-size:14px}.rseg button{padding:8px 11px}
+ .rep .rh{flex-wrap:wrap;gap:10px}.rep .rh img{height:32px}.rep .rh .tx{flex:1 0 100%;order:2}.rep .rh .dt{margin-left:auto}
+ .rep table.t{font-size:12px}.rep table.t td,.rep table.t th{padding:6px 4px}.rl .sv,.rk .sv{font-size:11px;padding:1px 5px;white-space:normal}.rep th.c,.rep td.c{width:38px}.rep th{letter-spacing:0!important;font-size:10px!important}
+ .dz{width:calc(50% - 7px)}.dz.pl{width:100%}.rckb{display:block}.rckb .dzs{max-width:none}
  main{padding:12px 10px 90px}
  .conf{grid-template-columns:minmax(0,1fr)}
  .picker{position:static;padding:12px}
@@ -244,6 +278,8 @@ table.par input{width:120px;text-align:right;border:1px solid var(--line);border
  .rep{border:0;padding:0;max-width:none}
  .rep .kpis{grid-template-columns:repeat(5,1fr)}
  .rcards{grid-template-columns:1fr 1fr}
+ .rep table.t td,.rep table.t th{padding:5px 6px}.rlead{font-size:15px}.dz{width:135px}.dz.pl{width:150px}.rckb{display:flex}.rckb .dzs{max-width:44%}.rck{break-inside:avoid}
+ .rep .rh{flex-wrap:nowrap}.rep .rh .tx{flex:1;order:0}.rep h3{break-after:avoid}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
@@ -255,8 +291,8 @@ table.par input{width:120px;text-align:right;border:1px solid var(--line);border
  <button id="sync" class="sync s-off" data-a="syncUI" title="Sincronização entre aparelhos"><i></i><span>Entrar</span></button>
  <nav id="nav">
   <button data-v="conf" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Conferir</button>
-  <button data-v="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
-  <button data-v="perdas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><path d="M14 15l6 6M20 15l-6 6"/></svg>Perdas</button>
+  <button data-v="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Caixinhas</button>
+  <button data-v="perdas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><path d="M14 15l6 6M20 15l-6 6"/></svg>Piso e Azulejo</button>
   <button data-v="rel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>Relatório</button>
  </nav>
 </header>
@@ -489,7 +525,11 @@ function vPerdas(){const R=perdas(),pi=R.pi,az=R.az;
  ${PARL.map(([k,l])=>`<tr><td>${l}</td>${['pi','az'].map(m=>`<td class="n"><input type="number" step="any" min="0" inputmode="decimal" data-par="${m}.${k}" value="${par(m)[k]}"></td>`).join('')}</tr>`).join('')}
  <tr><td>Preço de referência (R$/m²)</td><td class="n">${brl(pi.preco)}</td><td class="n">${brl(az.preco)}</td></tr></table></div>
  <div class="dados"><button class="btn sm" data-a="parReset">Restaurar valores da planilha</button><span>Valores iniciais da sua planilha (pedido 42454). Consumo por casa = área pedida ÷ 128; troque pelo consumo de projeto se tiver.</span></div></div>
- </div>`}
+ </div>${mapaRev()}`}
+function mapaRev(){const s=qStats('',stR),m=DB.mod==='az'?'az':'pi',L=[['ok','Conferida, sem pendência','var(--okb)','#a9dfbf'],['pend','Conferida, com peças a repor','var(--xb)','#f3b4b4'],['and','Em conferência','var(--andb)','#f0d58a'],['nao','Não conferida','#fff','var(--line)']];
+ return `<div class="card pad" style="margin-top:16px"><h2>Mapa das casas · piso e azulejo</h2><div class="map">${Object.keys(QUAD).map(q=>`<div><h4>QUADRA ${q}</h4><div class="lots">${lotsHTML(q,'',stR,m)}</div></div>`).join('')}</div>
+ <div class="legend">${L.map(([k,t,b,bd])=>`<span><i style="background:${b};border-color:${bd}"></i>${t}: <b style="color:var(--ink)">${s[k]}</b></span>`).join('')}<span><i style="background:var(--navy);border-radius:50%;width:7px;height:7px"></i>PNE</span></div>
+ <p class="hint">Toque em uma casa para abrir. Ela conta como conferida depois de “Concluir vistoria”.</p></div>`}
 
 /* ---------- desenho ---------- */
 function svgElev(e,c,inter){
@@ -521,7 +561,7 @@ function render(){
  $('#main').innerHTML=VIEW==='conf'?vConf():VIEW==='painel'?vPainel():VIEW==='perdas'?vPerdas():vRel();
  const cu=document.querySelector('.picker .lot.cur');if(cu){const g=cu.parentElement;if(g.scrollWidth>g.clientWidth)g.scrollLeft=cu.offsetLeft-g.offsetLeft-g.clientWidth/2+cu.offsetWidth/2}
 }
-function lotsHTML(q,cur,fn=st){return HOUSES.filter(c=>c[0]===q).map(c=>{const s=fn(c);return `<button class="lot s-${s.k}${c===cur?' cur':''}${PNE.includes(c)?' pne':''}" data-a="go" data-h="${c}" title="${lbl(c)} · ${s.t}">${c.slice(1)}</button>`}).join('')}
+function lotsHTML(q,cur,fn=st,m){return HOUSES.filter(c=>c[0]===q).map(c=>{const s=fn(c);return `<button class="lot s-${s.k}${c===cur?' cur':''}${PNE.includes(c)?' pne':''}" data-a="go" data-h="${c}"${m?` data-m="${m}"`:''} title="${lbl(c)} · ${s.t}">${c.slice(1)}</button>`}).join('')}
 function qStats(q,fn=st){const r={ok:0,pend:0,and:0,nao:0,tot:0};HOUSES.filter(c=>!q||c[0]===q).forEach(c=>{r[fn(c).k]++;r.tot++});return r}
 function barHTML(r){const w=k=>(r[k]/r.tot*100).toFixed(1)+'%';return `<div class="bar"><span style="width:${w('ok')};background:var(--ok)"></span><span style="width:${w('pend')};background:var(--x)"></span><span style="width:${w('and')};background:#e9b949"></span></div>`}
 function vConf(){
@@ -577,23 +617,116 @@ function vPainel(){const r=stats();
  <div class="card pad"><h2>Onde mais dá defeito (por caixinha)</h2>${pts.map(o=>`<div class="hb"><span><b style="color:var(--ink)">${o.t.nome}</b> <span style="color:var(--mut)">${o.t.desc}</span></span><div class="tr"><span style="width:${(o.pc*100).toFixed(1)}%"></span></div><b>${o.base?Math.round(o.pc*100)+'%':'–'} <span style="font-weight:400">(${o.def}/${o.base})</span></b></div>`).join('')}
  <div class="legend" style="margin-top:8px">% de caixinhas que estavam com X (inclui as já corrigidas).</div></div>
  <div class="card pad"><h2>Defeitos mais comuns</h2>${mots.length?mots.map(([m,n])=>`<div class="hb"><span>${esc(m)}</span><div class="tr"><span style="width:${(n/mmax*100).toFixed(1)}%;background:var(--navy)"></span></div><b>${n}</b></div>`).join(''):'<div class="empty">Ao marcar X, escolha o motivo para ver aqui os defeitos que mais se repetem.</div>'}</div>
- <div class="card pad"><h2>Casas pendentes</h2>${r.pend?`<table class="t"><tr><th>Casa</th><th>Caixinhas com X</th><th></th></tr>${HOUSES.filter(c=>st(c).k==='pend').map(c=>`<tr><td><b>${lbl(c)}</b></td><td>${defeitos(c).map(d=>`<span class="xl">${d.t.nome}</span>`).join(', ')}</td><td style="text-align:right"><button class="btn sm" data-a="go" data-h="${c}" data-open="1">Abrir</button></td></tr>`).join('')}</table>`:'<div class="empty">Nenhuma casa pendente. 🎉</div>'}</div>
+ <div class="card pad"><h2>Casas pendentes</h2>${r.pend?`<table class="t"><tr><th>Casa</th><th>Caixinhas com X</th><th></th></tr>${HOUSES.filter(c=>st(c).k==='pend').map(c=>`<tr><td><b>${lbl(c)}</b></td><td>${defeitos(c).map(d=>`<span class="xl">${d.t.nome}</span>`).join(', ')}</td><td style="text-align:right"><button class="btn sm" data-a="go" data-h="${c}" data-m="cx">Abrir</button></td></tr>`).join('')}</table>`:'<div class="empty">Nenhuma casa pendente. 🎉</div>'}</div>
  </div>
- <div class="card pad" style="margin-top:16px"><h2>Mapa das casas</h2><div class="map">${Object.keys(QUAD).map(q=>`<div><h4>QUADRA ${q}</h4><div class="lots">${lotsHTML(q,'')}</div></div>`).join('')}</div>
+ <div class="card pad" style="margin-top:16px"><h2>Mapa das casas</h2><div class="map">${Object.keys(QUAD).map(q=>`<div><h4>QUADRA ${q}</h4><div class="lots">${lotsHTML(q,'',st,'cx')}</div></div>`).join('')}</div>
  <div class="dados noprint"><b style="color:var(--ink)">Dados:</b><button class="btn sm" data-a="syncUI">☁ Sincronização</button><button class="btn sm" data-a="backup">Baixar backup</button><button class="btn sm" data-a="importar">Importar backup</button><span>· ${SYNC.st==='ok'?'sincronizados entre os aparelhos pela sua conta.':'salvos neste aparelho. Entre na sua conta (botão no topo) para sincronizar com o celular e o computador.'}</span></div></div>`}
-function vRel(){const r=stats();const pend=HOUSES.filter(c=>st(c).k==='pend');const now=new Date();
- const confs=[...new Set(Object.values(DB.houses).map(x=>x.conf).filter(Boolean))];
- return `<div class="rbar"><button class="btn pri" data-a="print">🖨 Imprimir / salvar PDF</button><button class="btn tea" data-a="xlsx">⬇ Baixar planilha Excel</button><button class="btn" data-a="zap">Copiar resumo (WhatsApp)</button><span class="sp"></span></div>
- <div class="rep">
-  <div class="rh"><img src="${LOGO}" alt="Levitti"><div class="tx"><h1>Relatório de Conferência · Caixinhas e Revestimentos</h1><p>Residencial Levitti Promissão · Obra 137 · Empreiteiro: FELVERI</p></div>
-   <div class="dt">Emitido em<br><b style="color:var(--ink);font-size:14px">${now.toLocaleDateString('pt-BR')}</b>${confs.length?`<br>Conferente: ${esc(confs.join(', '))}`:''}</div></div>
-  ${kpisHTML(r)}
-  <h3>Casas com caixinhas a corrigir (${pend.length})</h3>
-  ${pend.length?`<table class="t"><tr><th>Casa</th><th>Caixinha</th><th>Defeito</th><th>Conferida em</th><th>Observações</th></tr>${pend.map(c=>{const ds=defeitos(c),h=H(c);return ds.map((d,i)=>`<tr>${i===0?`<td rowspan="${ds.length}" style="vertical-align:top"><b style="font-size:14px;color:var(--navy)">${lbl(c)}</b></td>`:''}<td><span class="xl">${d.t.nome}</span> <span style="color:var(--mut)">${d.t.desc} · ${d.t.h} m</span></td><td>${d.m.map(m=>`<span class="mtag">${esc(m)}</span>`).join('')||'<span style="color:var(--mut)">—</span>'}${d.n?` <span style="color:var(--mut)">${esc(d.n)}</span>`:''}</td>${i===0?`<td rowspan="${ds.length}" style="vertical-align:top">${fmtD(h.data)||'—'}</td><td rowspan="${ds.length}" style="vertical-align:top;color:var(--mut);max-width:240px">${esc(h.obs)}</td>`:''}</tr>`).join('')}).join('')}</table>`:'<div class="empty">Nenhuma pendência em aberto.</div>'}
-  ${pend.length?`<h3>Onde estão os defeitos</h3><div class="rcards">${pend.map(c=>{const ev=ELEV.filter(e=>e.pts.some(q=>(H(c).p[q.id]||{}).s==='X'));return `<div class="rcard"><div class="hd"><b>${lbl(c)}</b><span>${st(c).x} caixinha${st(c).x>1?'s':''} com X</span></div><div class="ev">${ev.map(e=>`<div>${svgElev(e,c,false)}${e.tit}</div>`).join('')}</div></div>`}).join('')}</div>`:''}
-  ${revRelHTML()}
-  <div class="rsig"><div>Levitti Construtora – Engenharia</div><div>FELVERI – Empreiteiro</div></div>
- </div>`}
+/* ---------- relatório: reunião com o empreiteiro / check-list ---------- */
+const RSV={tudo:'Tudo',cx:'Caixinhas',pi:'Piso',az:'Azulejo'};
+const SVN={cx:'Caixinha elétrica',pi:'Piso cerâmico',az:'Azulejo'};
+const DEFT={OB:'oca na borda/ponta',OG:'oca em grande parte',DB:'danificada na borda/ponta',DG:'danificada em grande parte'};
+const RSTEP=['cx','pi','az'];
+function relOpt(){return Object.assign({mod:'reu',sv:'tudo',q:'',des:{reu:0,chk:1},val:0},DB.rel||{})}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const qLote=c=>'Quadra '+c[0]+' · Lote '+c.slice(1);
+function relCasas(q){return HOUSES.filter(c=>!q||c[0]===q)}
+// um item por caixinha / peça ainda a corrigir
+function repItens(c,sv){const r=H(c).r||{},L=[],quer=k=>sv==='tudo'||sv===k;
+ if(quer('cx'))defeitos(c).forEach(d=>L.push({s:'cx',loc:AMB[d.t.amb]+' · '+d.t.desc,pos:d.t.nome+' · altura '+d.t.h+' m',def:d.m.join(', ')||'Com defeito',n:d.n}));
+ const ord=Object.keys(ROOM),T=Object.keys(r).filter(id=>TILE[id]&&r[id].s!=='T'&&quer(TILE[id].m)).map(id=>({t:TILE[id],v:r[id]}));
+ T.sort((a,b)=>RSTEP.indexOf(a.t.m)-RSTEP.indexOf(b.t.m)||(a.t.m==='pi'?ord.indexOf(a.t.room)-ord.indexOf(b.t.room):a.t.v-b.t.v)||(a.t.m==='pi'?a.t.row-b.t.row:a.t.f-b.t.f)||a.t.col-b.t.col);
+ T.forEach(({t,v})=>L.push({s:t.m,loc:t.loc,pos:cap(t.lbl.split(' · ').slice(-1)[0]),def:cap(DEFT[tipoK(v)]),n:v.n||''}));
+ if(sv==='az')revH(c).cx.l.filter(x=>x.s==='X').forEach(({t})=>L.push({s:'az',loc:AMB[t.amb]+' · '+t.desc,pos:'Peça da caixinha '+t.nome,def:'Quebra na troca da caixinha',n:''}));
+ return L}
+// junta os itens iguais por serviço + local (para a reunião)
+function repGrupos(L){const G=[];L.forEach(i=>{const k=i.s==='cx'?i.s+i.pos:i.s+i.loc;let g=G.find(x=>x.k===k);if(!g)G.push(g={k,s:i.s,loc:i.loc,pos:i.pos,q:0,d:{},n:[]});g.q++;g.d[i.def]=(g.d[i.def]||0)+1;if(i.n)g.n.push(i.n)});
+ G.forEach(g=>{const e=Object.entries(g.d);g.def=e.length===1?e[0][0]:e.map(([d,n],i)=>(i?d.charAt(0).toLowerCase()+d.slice(1):d)+' ('+n+')').join(', ')});return G}
+function relDados(){const o=relOpt(),casas=relCasas(o.q),L=casas.map(c=>({c,it:repItens(c,o.sv)})).filter(x=>x.it.length);
+ const soma=(l,s)=>l.reduce((a,x)=>a+x.it.filter(i=>!s||i.s===s).length,0);
+ return{o,casas,L,soma,tot:soma(L),cx:soma(L,'cx'),pi:soma(L,'pi'),az:soma(L,'az'),azcx:o.sv==='tudo'?L.reduce((a,x)=>a+revH(x.c).cx.tro,0):0,
+  okCx:casas.filter(c=>{const k=st(c).k;return k==='ok'||k==='pend'}),okRv:casas.filter(c=>revH(c).fim)}}
+const svs=o=>o.sv==='tudo'?RSTEP:[o.sv];
+const pl=(n,s,p)=>n+' '+(n===1?s:p||s+'s');
+function planCorte(c){const r=H(c).r||{},y=Object.keys(r).filter(id=>TILE[id]&&TILE[id].m==='pi'&&r[id].s!=='T').map(id=>TILE[id].y+TILE[id].h/2),s=svgPlan(c,false,'mini');
+ return y.every(v=>v>547)?s.replace('0 0 680 1132','0 532 680 600'):y.every(v=>v<=547)?s.replace('0 0 680 1132','0 0 680 560'):s}
+function relDes(c,sv){const r=H(c).r||{},quer=k=>sv==='tudo'||sv===k,out=[];
+ if(quer('cx')||sv==='az')ELEV.filter(e=>e.pts.some(q=>(H(c).p[q.id]||{}).s==='X')).forEach(e=>out.push(`<div class="dz">${svgElev(e,c,false)}<span>Caixinhas · ${e.tit}</span></div>`));
+ if(quer('pi')&&Object.keys(r).some(id=>TILE[id]&&TILE[id].m==='pi'&&r[id].s!=='T'))out.push(`<div class="dz pl">${planCorte(c)}<span>Planta do piso</span></div>`);
+ if(quer('az'))AZV.forEach((V,i)=>{if(AZT.some(t=>t.v===i&&r[t.id]&&r[t.id].s!=='T'))out.push(`<div class="dz">${svgAz(i,c,false,'mini')}<span>Azulejo · ${V.tit}</span></div>`)});
+ return out.length?`<div class="dzs">${out.join('')}</div>`:''}
+function relBarra(){const o=relOpt();
+ const seg=(a,cur,l)=>`<div class="rseg">${l.map(([k,t])=>`<button class="${cur===k?'on':''}" data-a="${a}" data-k="${k}" aria-pressed="${cur===k}">${t}</button>`).join('')}</div>`;
+ const tg=(k,on,t)=>`<button class="chip rt${on?' on':''}" data-a="relTg" data-k="${k}" aria-pressed="${!!on}">${on?'✓ ':''}${t}</button>`;
+ return `<div class="card pad rctl noprint">
+  <div class="rmods"><button class="${o.mod==='reu'?'on':''}" data-a="relMod" data-k="reu" aria-pressed="${o.mod==='reu'}"><b>Reunião com o empreiteiro</b><small>o que corrigir, resumido por casa</small></button><button class="${o.mod==='chk'?'on':''}" data-a="relMod" data-k="chk" aria-pressed="${o.mod==='chk'}"><b>Check-list de reconferência</b><small>peça por peça, para levar à obra</small></button></div>
+  <div class="rfil"><div><label>Serviço</label>${seg('relSv',o.sv,Object.entries(RSV))}</div><div><label>Quadra</label>${seg('relQ',o.q,[['','Todas'],...Object.keys(QUAD).map(q=>[q,q])])}</div>
+   <div><label>Incluir</label><div class="chips">${tg('des',o.des[o.mod],'Desenhos')}${o.mod==='reu'&&o.sv!=='cx'?tg('val',o.val,'Perdas e valores'):''}</div></div></div>
+  <div class="rbar"><button class="btn pri" data-a="print">Gerar PDF / imprimir</button><button class="btn tea" data-a="xlsxRel">Baixar Excel</button><button class="btn" data-a="zap">Copiar para WhatsApp</button></div></div>`}
+function relCab(tit,D){const o=D.o;return `<div class="rh"><img src="${LOGO}" alt="Levitti"><div class="tx"><h1>${tit}</h1><p>Residencial Levitti Promissão · Obra 137 · Empreiteiro: FELVERI</p></div>
+ <div class="dt"><b>${new Date().toLocaleDateString('pt-BR')}</b><br>${o.sv==='tudo'?'Caixinhas, piso e azulejo':RSV[o.sv]}<br>${o.q?'Quadra '+o.q:'Todas as quadras'}</div></div>`}
+function vRel(){const D=relDados();return relBarra()+`<div class="rep">${D.o.mod==='chk'?relChk(D):relReu(D)}</div><div class="dados noprint rcomp"><span>Precisa do controle inteiro, com todas as casas, perdas e aditivo?</span><button class="btn sm" data-a="xlsx">Baixar planilha completa</button></div>`}
+const relAnd=D=>[['tudo','cx'].includes(D.o.sv)?`Caixinhas conferidas em ${D.okCx.length} de ${D.casas.length} casas`:'',D.o.sv!=='cx'?`piso e azulejo com vistoria concluída em ${D.okRv.length} de ${D.casas.length} casas`:''].filter(Boolean).join(' · ');
+const relNota=D=>D.azcx?`<p class="hint">Além dos azulejos listados, a correção das caixinhas quebra mais ${pl(D.azcx,'azulejo')} (um por caixinha), que também ${D.azcx===1?'precisa':'precisam'} ser ${D.azcx===1?'reposto':'repostos'}.</p>`:'';
+function relReu(D){const{o,L}=D,S=svs(o),cab=relCab('Pendências para correção',D);
+ if(!L.length)return cab+`<p class="rlead">Nenhuma pendência em aberto neste filtro.</p><p class="hint">${cap(relAnd(D))}.</p>`;
+ const qs=Object.keys(QUAD).filter(q=>L.some(x=>x.c[0]===q));
+ const nums={cx:pl(D.cx,'caixinha'),pi:pl(D.pi,'peça de piso','peças de piso'),az:pl(D.az,'azulejo')};
+ return cab+`<p class="rlead"><b>${pl(L.length,'casa')}</b> com pendência, <b>${pl(D.tot,'item','itens')}</b> a corrigir${S.length>1?': '+S.map(k=>nums[k]).join(', '):''}.</p><p class="hint">${cap(relAnd(D))}.</p>${relNota(D)}
+ ${qs.length>1?`<h3>Resumo por quadra</h3><table class="t rq"><tr><th>Quadra</th><th>Casas com pendência</th>${S.map(k=>`<th class="n">${RSV[k]}</th>`).join('')}${S.length>1?'<th class="n">Total</th>':''}</tr>${qs.map(q=>{const l=L.filter(x=>x.c[0]===q);return `<tr><td><b>${q}</b></td><td>${l.length} <span class="lt">(lotes ${l.map(x=>x.c.slice(1)).join(', ')})</span></td>${S.map(k=>`<td class="n">${D.soma(l,k)||'–'}</td>`).join('')}${S.length>1?`<td class="n"><b>${D.soma(l)}</b></td>`:''}</tr>`}).join('')}</table>`:''}
+ <h3>O que corrigir e onde</h3>
+ <table class="t rl"><thead><tr><th>Serviço</th><th>Onde</th><th>Defeito</th><th class="n">Qtd.</th></tr></thead>${L.map(({c,it})=>`<tbody><tr class="rcasa"><td colspan="4"><div><button data-a="relGo" data-h="${c}" data-m="${it[0].s}">${qLote(c)}${PNE.includes(c)?' (PNE)':''}</button><span class="qt">${pl(it.length,'item','itens')}</span><span class="pz">Prazo ____/____</span><span class="pz"><i class="cb"></i>Corrigido</span></div></td></tr>
+ ${repGrupos(it).map(g=>`<tr><td><span class="sv ${g.s}">${SVN[g.s]}</span></td><td>${esc(g.loc)}${g.s==='cx'?`<small>${esc(g.pos)}</small>`:''}</td><td>${esc(g.def)}${g.n.length?`<small>${esc(g.n.join('; '))}</small>`:''}</td><td class="n"><b>${g.q}</b></td></tr>`).join('')}</tbody>`).join('')}</table>
+ ${o.val&&o.sv!=='cx'?relVal():''}
+ ${o.des.reu?`<h3>Desenhos com os pontos marcados</h3>${L.map(({c})=>`<div class="rcs"><h4>${qLote(c)}</h4>${relDes(c,o.sv)}</div>`).join('')}`:''}
+ <div class="racor"><h3>Combinado na reunião</h3><div class="ln">Prazo geral:</div><div class="ln">Responsável pela correção:</div><div class="ln">Observações:</div><div class="ln"></div>
+ <div class="rsig"><div>Levitti Construtora – Engenharia</div><div>FELVERI – Empreiteiro</div></div></div>`}
+function relVal(){const R=perdas();
+ return `<h3>Perdas e aditivo · obra inteira</h3><div class="tw"><table class="t"><tr><th>Material</th><th class="n">Peças perdidas</th><th class="n">Valor registrado</th><th class="n">Perda na amostra</th><th class="n">Aditivo estimado</th></tr>${[R.pi,R.az].map(x=>`<tr><td>${x.P.nome}</td><td class="n">${x.reg}</td><td class="n">${brl(x.valReg)}</td><td class="n">${pf(x.pct)}</td><td class="n"><b>${brl(x.adVal)}</b></td></tr>`).join('')}</table></div>
+ <p class="hint">Todas as quadras, incluindo peças já trocadas e azulejos quebrados na troca de caixinhas. O aditivo é uma projeção feita com ${pl(R.pi.n,'casa')} de vistoria concluída.</p>`}
+function relChk(D){const{o,L,casas}=D;
+ const falta=[['tudo','cx'].includes(o.sv)?['Caixinhas',casas.filter(c=>!D.okCx.includes(c))]:0,o.sv!=='cx'?['Piso e azulejo',casas.filter(c=>!D.okRv.includes(c))]:0].filter(x=>x&&x[1].length);
+ return relCab('Check-list de reconferência',D)+`<p class="rlead">${L.length?`<b>${pl(L.length,'casa')}</b> para reconferir, <b>${pl(D.tot,'item','itens')}</b>.`:'Nenhum item para reconferir neste filtro.'}</p>${relNota(D)}
+ <div class="rid"><span>Reconferido por:</span><span>Data:</span></div>
+ ${L.map(({c,it})=>`<div class="rck"><div class="rckh"><button data-a="relGo" data-h="${c}" data-m="${it[0].s}">${qLote(c)}${PNE.includes(c)?' (PNE)':''}</button><span>${pl(it.length,'item','itens')}${H(c).data?' · conferida em '+fmtD(H(c).data):''}</span></div>
+ <div class="rckb"><table class="t rk"><thead><tr><th>Serviço e local</th><th>Posição</th><th>Defeito</th><th class="c">OK</th><th class="c">Refazer</th></tr></thead><tbody>${it.map(i=>`<tr><td><span class="sv ${i.s}">${RSV[i.s]}</span> ${esc(i.loc)}</td><td>${esc(i.pos).replace(/(\d) m$/,'$1&nbsp;m').replace(/a (\d+)/g,'a&nbsp;$1')}</td><td>${esc(i.def)}${i.n?`<small>${esc(i.n)}</small>`:''}</td><td class="c"><i class="cb"></i></td><td class="c"><i class="cb"></i></td></tr>`).join('')}</tbody></table>
+ ${o.des.chk?relDes(c,o.sv):''}</div>${H(c).obs?`<p class="hint">Obs. da casa: ${esc(H(c).obs)}</p>`:''}</div>`).join('')}
+ ${o.des.chk&&L.length&&o.sv!=='cx'?'<p class="hint">Nos desenhos: O = oca, D = danificada. Canto pintado = só a borda; peça toda pintada = grande parte. No azulejo as fiadas contam de baixo para cima; no piso as fileiras contam de cima para baixo na planta; as peças, da esquerda para a direita.</p>':''}
+ ${falta.length?`<div class="rfalta"><h3>Casas que ainda faltam conferir</h3>${falta.map(([t,l])=>`<p><b>${t}</b> (${l.length})</p>${Object.keys(QUAD).filter(q=>l.some(c=>c[0]===q)).map(q=>`<p class="fl"><b>${q}</b> ${l.filter(c=>c[0]===q).map(c=>`<span>${c.slice(1)}</span>`).join('')}</p>`).join('')}`).join('')}</div>`:''}`}
+
+/* ---------- resumo WhatsApp e Excel do relatório ---------- */
+function resumoTxt(){const D=relDados(),{o,L}=D;
+ let t=`*Pendências para correção · Obra 137*\n${new Date().toLocaleDateString('pt-BR')} · ${o.sv==='tudo'?'Caixinhas, piso e azulejo':RSV[o.sv]}${o.q?' · Quadra '+o.q:''}\n`;
+ if(!L.length)return t+'\nNenhuma pendência em aberto.';
+ t+=`\n${pl(L.length,'casa')}, ${pl(D.tot,'item','itens')} a corrigir\n`;
+ L.forEach(({c,it})=>{t+=`\n*${qLote(c)}*\n`+repGrupos(it).map(g=>`• ${SVN[g.s]}, ${g.s==='cx'?g.pos.split(' · ')[0]+' ('+g.loc+')':g.loc}: ${g.q>1&&Object.keys(g.d).length===1?g.q+' peças, ':''}${g.def.toLowerCase()}${g.n.length?' ('+g.n.join('; ')+')':''}`).join('\n')+'\n'});
+ if(D.azcx)t+=`\nA troca das caixinhas quebra mais ${pl(D.azcx,'azulejo')}.`;
+ return t.trim()}
+function xlsxPack(S){const H1='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',ct='application/vnd.openxmlformats-officedocument.spreadsheetml.',rt='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const dn=S.map((s,i)=>(s.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${s.name}'!${s.filter.replace(/([A-Z]+)(\d+)/g,'$$$1$$$2')}</definedName>`:'')).join('')+S.map((s,i)=>s.tit?`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${s.name}'!$${s.tit}:$${s.tit}</definedName>`:'').join('');
+ return zip([['[Content_Types].xml',H1+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${ct}sheet.main+xml"/>${S.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="${ct}worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="${ct}styles+xml"/></Types>`],
+  ['_rels/.rels',H1+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rt}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',H1+`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${rt}"><bookViews><workbookView/></bookViews><sheets>${S.map((s,i)=>`<sheet name="${s.name}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets>${dn?`<definedNames>${dn}</definedNames>`:''}</workbook>`],
+  ['xl/_rels/workbook.xml.rels',H1+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${S.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${rt}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${S.length+1}" Type="${rt}/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',STYLES],...S.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,s.xml])])}
+function buildRelXlsx(){const D=relDados(),{o,L}=D,S=svs(o),C=(v,s)=>({v,s}),bar=n=>Array.from({length:n},()=>C('',22));
+ const sub=`Residencial Levitti Promissão · Empreiteiro FELVERI · ${o.sv==='tudo'?'Caixinhas, piso e azulejo':RSV[o.sv]} · ${o.q?'Quadra '+o.q:'Todas as quadras'} · ${new Date().toLocaleDateString('pt-BR')}`;
+ const r=[],h={1:28,2:18,3:4,5:24},cols=[8,12,10,20,34,30,38,32,19,14,19,22];
+ r[0]=[C('PENDÊNCIAS PARA CORREÇÃO  ·  Obra 137',1)];r[1]=[C(sub,2)];r[2]=bar(12);
+ r[4]=['Nº','Quadra','Lote','Serviço','Local','Posição','Defeito','Observação','Conferida em','Prazo','Corrigido em','Visto'].map(x=>C(x,3));
+ let k=5;L.forEach(({c,it})=>it.forEach(i=>{r[k]=[C(k-4,5),C(c[0],17),C(+c.slice(1),17),C(SVN[i.s],4),C(i.loc,4),C(i.pos,4),C(i.def,4),C(i.n,4),C(fmtD(H(c).data),5),C('',5),C('',5),C('',4)];
+  h[k+1]=Math.max(20,14*Math.max(Math.ceil(i.def.length/32),Math.ceil((i.n||'').length/28),Math.ceil(i.loc.length/30))+4);k++}));
+ if(!L.length)r[5]=[C('Nenhuma pendência em aberto neste filtro.',21)];
+ const r2=[],h2={1:28,2:18,3:4,5:24},n2=3+S.length+(S.length>1?1:0);
+ r2[0]=[C('RESUMO POR CASA  ·  Obra 137',1)];r2[1]=[C(`${pl(L.length,'casa')} com pendência · ${pl(D.tot,'item','itens')} a corrigir`,2)];r2[2]=bar(n2);
+ r2[4]=['Quadra','Lote',...S.map(x=>RSV[x]),...(S.length>1?['Total']:[]),'Onde'].map(x=>C(x,3));
+ let m=5;L.forEach(x=>{const onde=[...new Set(x.it.map(i=>RSV[i.s]+': '+i.loc))].join('; ');r2[m]=[C(x.c[0],17),C(+x.c.slice(1),17),...S.map(s=>C(D.soma([x],s),27)),...(S.length>1?[C(x.it.length,33)]:[]),C(onde,4)];h2[m+1]=Math.max(20,14*Math.ceil(onde.length/72)+4);m++});
+ if(L.length){r2[m]=[C('Total',30),C('',30),...S.map(s=>C(D.soma(L,s),33)),...(S.length>1?[C(D.tot,33)]:[]),C('',30)];h2[m+1]=20}
+ const f=L.length?`A5:L${k}`:null;
+ return xlsxPack([{name:'O que corrigir',filter:f,tit:5,xml:sheetXml({rows:r,cols,merges:['A1:L1','A2:L2'],freeze:{r:5,c:0},filter:f,ht:h})},
+  {name:'Resumo por casa',tit:5,xml:sheetXml({rows:r2,cols:[10,9,...S.map(()=>12),...(S.length>1?[11]:[]),80],merges:[`A1:${colL(n2-1)}1`,`A2:${colL(n2-1)}2`],freeze:{r:5,c:0},filter:null,ht:h2})}])}
+function relNome(){const o=relOpt();return (o.mod==='chk'?'Checklist':'Pendencias')+'_Obra137'+(o.sv!=='tudo'?'_'+RSV[o.sv]:'')+(o.q?'_Quadra'+o.q:'')+'_'+today()}
+function relPrint(){const t=document.title;document.title=relNome();window.addEventListener('afterprint',()=>{document.title=t},{once:true});window.print()}
+const setRel=x=>{DB.rel=Object.assign(relOpt(),x);save(true);render()};
 
 /* ---------- revestimentos: relatório, listas ---------- */
 function revHouses(){return HOUSES.filter(c=>{const o=revH(c);return o.n||o.cx.tot||o.fim})}
@@ -605,20 +738,6 @@ function revList(){const L=[];revHouses().forEach(c=>{const h=H(c),r=h.r||{};
  Object.keys(r).filter(id=>TILE[id]).sort((a,b)=>(TILE[a].m>TILE[b].m?-1:TILE[a].m<TILE[b].m?1:0)||(TILE[a].lbl<TILE[b].lbl?-1:1)).forEach(id=>{const t=TILE[id],v=r[id],T=TIPO[tipoK(v)];
   L.push({c,mat:t.m==='pi'?'Piso cerâmico':'Azulejo',loc:t.loc,pos:t.lbl.split(' · ').slice(-1)[0],prob:T.c,ext:T.x==='borda'?'Borda / ponta':'Grande parte',sit:v.s==='T'?'Trocada':'A trocar',dt:v.s==='T'?v.dt:'',n:v.n||''})});
  revH(c).cx.l.forEach(({t,s})=>L.push({c,mat:'Azulejo',loc:AMB[t.amb],pos:'na caixinha '+t.nome+' ('+t.h+' m)',prob:'Troca de caixinha',ext:'Peça inteira',sit:s==='X'?'A trocar':'Trocada',dt:'',n:''}))});return L}
-function revRelHTML(){const hs=revHouses();if(!hs.length)return'';const R=perdas(),pi=R.pi,az=R.az;
- const withPend=hs.filter(c=>revH(c).falta);
- return `<h3>Revestimentos · peças a repor por casa (${hs.length} casa${hs.length>1?'s':''})</h3>
- <table class="t"><tr><th>Casa</th><th>Piso<br><small>faltam / trocadas</small></th><th>Azulejo<br><small>faltam / trocadas</small></th><th>Por caixinha</th><th>Vistoria</th><th>Onde (a trocar)</th></tr>
- ${hs.map(c=>{const o=revH(c);return `<tr><td><b style="color:var(--navy)">${lbl(c)}</b></td><td><span class="${o.pi.tro?'xl':''}">${o.pi.tro}</span> / ${o.pi.ok}</td><td><span class="${o.az.tro?'xl':''}">${o.az.tro}</span> / ${o.az.ok}</td><td>${o.cx.tot||'–'}</td><td>${o.fim?'Concluída':'Em andamento'}</td><td style="font-size:12px;color:var(--mut)">${revLocs(c,true).map(esc).join('; ')||'—'}</td></tr>`}).join('')}</table>
- <h3>Perdas e projeção de aditivo</h3>
- <table class="t"><tr><th>Item</th><th>Perda na amostra</th><th>Peças registradas</th><th>Projeção p/ obra</th><th>Aditivo mínimo</th><th>Valor do aditivo</th></tr>
- ${[pi,az].map(o=>`<tr><td><b>${o.P.nome}</b></td><td>${pf(o.pct)}</td><td>${o.reg}</td><td>${o.n?nf(o.projP)+' pç':'–'}</td><td>${o.n?nf(o.adP)+' pç'+(o.adCx!=null?' · '+o.adCx+' cx':''):'–'}</td><td><b>${brl(o.adVal)}</b></td></tr>`).join('')}
- <tr><td colspan="5" style="text-align:right"><b>Aditivo estimado · total</b></td><td><b>${brl(R.tot)}</b></td></tr></table>
- <p class="hint">Amostra: ${pi.n} casa(s) com vistoria de revestimento concluída. Projeção pela média por casa × ${HOUSES.length} casas, preço do pedido 42454. Azulejo inclui as peças quebradas na troca das caixinhas com X.</p>
- ${withPend.length?`<h3>Onde estão as peças a trocar</h3><div class="rcards">${withPend.map(c=>{const o=revH(c),r=H(c).r||{};const hasPi=Object.keys(r).some(id=>TILE[id]&&TILE[id].m==='pi');
-  const vs=AZV.map((V,i)=>i).filter(i=>AZT.some(t=>t.v===i&&r[t.id]));
-  return `<div class="rcard"><div class="hd"><b>${lbl(c)}</b><span>${o.pi.tro} piso · ${o.az.tro+o.cx.tro} azulejo a trocar</span></div><div class="rplan">${hasPi?`<div>${svgPlan(c,false,'mini')}</div>`:'<div class="hint">Piso sem marcações.</div>'}<div class="azm">${vs.map(i=>`<div>${svgAz(i,c,false,'mini')}${AZV[i].tit}</div>`).join('')}</div></div></div>`}).join('')}</div>`:''}`}
-
 /* ---------- folha de opção ---------- */
 let SH=null;
 function openPt(id){SH=id;drawSheet();$('#sheet').classList.remove('hide')}
@@ -636,7 +755,7 @@ function move(d){const i=HOUSES.indexOf(DB.cur)+d;if(i>=0&&i<HOUSES.length)go(HO
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hide'),2200)}
 function afterMark(){const s=st(DB.cur);if(s.n===PTS.length)toast(s.k==='ok'?`Casa ${DB.cur} conforme ✓`:`Casa ${DB.cur} concluída · ${s.x} pendência${s.x>1?'s':''}`)}
 const A={
- go:b=>{go(b.dataset.h)},quad:b=>{CURQ=b.dataset.q;render()},prev:()=>move(-1),next:()=>move(1),
+ go:b=>{if(b.dataset.m)DB.mod=b.dataset.m;go(b.dataset.h)},quad:b=>{CURQ=b.dataset.q;render()},prev:()=>move(-1),next:()=>move(1),
  busca:()=>{const v=($('#busca').value||'').toUpperCase().replace(/[^A-D0-9]/g,'');const m=v.match(/^([A-D])0*(\d{1,2})$/);const c=m&&m[1]+m[2].padStart(2,'0');if(c&&HOUSES.includes(c))go(c);else toast('Casa não encontrada')},
  val:b=>{const k=b.dataset.v;setPt(DB.cur,SH,k);if(k==='X'||k==='C'){drawSheet()}else{closeSheet();afterMark()}},
  mot:b=>{const h=ensure(DB.cur),v=h.p[SH];if(!v)return;const m=b.dataset.m;v.m=v.m||[];v.m=v.m.includes(m)?v.m.filter(x=>x!==m):[...v.m,m];h.upd=Date.now();save();b.classList.toggle('on')},
@@ -652,7 +771,10 @@ const A={
  trocada:()=>{const r=Object.assign({},(H(DB.cur).r||{})[SHT]);if(r.s==='T'){delete r.s;delete r.dt}else{r.s='T';r.dt=today()}setTile(DB.cur,SHT,r);drawTileSheet()},
  tdel:()=>{setTile(DB.cur,SHT,null);closeSheet()},
  parReset:()=>{delete DB.par;DB.parU=Date.now();save();render();toast('Valores da planilha restaurados')},
- print:()=>window.print(),xlsx:()=>baixarXlsx(),zap:()=>copiar(resumoTxt()),
+ print:()=>relPrint(),xlsx:()=>baixarXlsx(),xlsxRel:()=>{dl(buildRelXlsx(),relNome()+'.xlsx');toast('Excel gerado')},
+ relMod:b=>setRel({mod:b.dataset.k}),relSv:b=>setRel({sv:b.dataset.k}),relQ:b=>setRel({q:b.dataset.k}),
+ relTg:b=>{const o=relOpt();b.dataset.k==='des'?setRel({des:Object.assign({},o.des,{[o.mod]:o.des[o.mod]?0:1})}):setRel({val:o.val?0:1})},
+ relGo:b=>{DB.mod=b.dataset.m;go(b.dataset.h)},zap:()=>copiar(resumoTxt()),
  backup:()=>{dl(new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}),'backup-caixinhas-obra137-'+today()+'.json')},
  importar:()=>$('#imp').click()};
 document.addEventListener('click',e=>{const n=e.target.closest('[data-v]');if(n&&n.closest('#nav')){VIEW=n.dataset.v;render();window.scrollTo(0,0);return}
@@ -672,14 +794,6 @@ $('#imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)re
  for(const c in d.houses){const a=DB.houses[c],b=d.houses[c];if(!a||(b.upd||0)>(a.upd||0)){DB.houses[c]=b;n++}}if(d.par&&!DB.par){DB.par=d.par;DB.parU=Date.now()}save();render();toast(n+' casa(s) importada(s)')}catch(_){toast('Arquivo de backup inválido')}e.target.value=''});
 
 /* ---------- resumo WhatsApp ---------- */
-function resumoTxt(){const r=stats();const pend=HOUSES.filter(c=>st(c).k==='pend');
- let t=`*Conferência de Caixinhas e Revestimentos – Obra 137*\n${new Date().toLocaleDateString('pt-BR')}\n\nConferidas: ${r.conf}/${r.tot} (${Math.round(r.conf/r.tot*100)}%)\nConformes: ${r.ok}\nPendentes: ${r.pend} casa(s) · ${r.x} caixinha(s)\n`;
- if(pend.length){t+='\n*Corrigir:*\n'+pend.map(c=>'• '+lbl(c)+': '+defeitos(c).map(d=>d.t.nome+(d.m.length?' ('+d.m.join(', ')+')':'')).join('; ')).join('\n')}
- if(revHouses().length){const R=perdas(),rh=revHouses().filter(c=>revH(c).falta);
-  t+=`\n\n*Revestimentos*\nPisos a repor: ${R.pi.reg} (${R.pi.tro} faltam)\nAzulejos a repor: ${R.az.reg} (${R.az.tro} faltam, ${R.az.cx} por caixinha)`;
-  if(R.pi.n)t+=`\nPerda na amostra (${R.pi.n} casas): piso ${pf(R.pi.pct)} · azulejo ${pf(R.az.pct)}\nAditivo estimado: ${brl(R.tot)} (piso ${nf(R.pi.adP)} pç / azulejo ${nf(R.az.adP)} pç)`;
-  if(rh.length)t+='\n\n*Trocar peças:*\n'+rh.map(c=>'• '+lbl(c)+': '+revLocs(c,true).join('; ')).join('\n')}
- return t}
 function copiar(t){const ok=()=>toast('Resumo copiado – cole no WhatsApp');
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,()=>fb())}else fb();
  function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(_){alert(t)}a.remove()}}
