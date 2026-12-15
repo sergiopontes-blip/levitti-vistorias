@@ -243,6 +243,7 @@ table.par input{width:120px;text-align:right;border:1px solid var(--line);border
 
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 32px)}
  .sync{padding:6px 9px}.sync span{max-width:74px;overflow:hidden;text-overflow:ellipsis}
  header{padding:8px 12px;gap:10px}header img{height:28px}header .t{padding-left:10px}header h1{font-size:14px}header small{font-size:11px}
  nav{position:fixed;left:0;right:0;bottom:0;border-radius:0;background:#fff;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;z-index:40}
@@ -497,11 +498,14 @@ const nf=(v,d=0)=>v==null||isNaN(v)?'–':v.toLocaleString('pt-BR',{minimumFract
 const pf=v=>v==null?'–':(v*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
 function hbars(obj,color){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]);if(!e.length)return'<div class="empty">Nenhuma peça marcada ainda.</div>';const mx=e[0][1];
  return e.map(([k,n])=>`<div class="hb"><span>${esc(k)}</span><div class="tr"><span style="width:${(n/mx*100).toFixed(1)}%;background:${color}"></span></div><b>${n}</b></div>`).join('')}
+function semConcluir(){return HOUSES.filter(c=>{const o=revH(c);return o.n&&!o.fim})}
+function avisoConcluir(){const L=semConcluir();if(!L.length)return'';const um=L.length===1;
+ return `<div class="card cxnote noprint" style="margin:0 0 16px"><span><b>${L.length} casa${um?'':'s'} com pe\u00e7as marcadas ainda fora da conta.</b> Falta concluir a vistoria. Toque na casa para concluir:</span> ${L.map(c=>`<button class="btn sm" style="margin:0" data-a="revFimC" data-h="${c}">\u2713 ${c}</button>`).join('')}${um?'':`<button class="btn sm tea" data-a="revFimC">Concluir todas</button>`}</div>`}
 function vPerdas(){const R=perdas(),pi=R.pi,az=R.az;
  const row=(l,a,b,d)=>`<tr><td>${l}</td><td class="n">${a}</td><td class="n">${b}</td><td class="hw">${d}</td></tr>`;
  const amb={};[pi,az].forEach((o,i)=>{for(const k in o.amb){const kk=k+(i?' · azulejo':' · piso');amb[kk]=o.amb[k]}});
  const tipo={};[pi,az].forEach(o=>{for(const k in o.tipo)tipo[k]=(tipo[k]||0)+o.tipo[k]});
- return `<div class="kpis">
+ return avisoConcluir()+`<div class="kpis">
  <div class="card kpi"><div class="l">Casas na amostra</div><div class="v">${pi.n}<small> / ${HOUSES.length}</small></div><div class="s">vistorias de revestimento concluídas</div></div>
  <div class="card kpi" style="border-left-color:${RC.O}"><div class="l">Pisos a repor</div><div class="v" style="color:var(--x)">${pi.reg}</div><div class="s">${pi.tro} faltam · ${pi.ok} já trocados</div></div>
  <div class="card kpi" style="border-left-color:${RC.O}"><div class="l">Azulejos a repor</div><div class="v" style="color:var(--x)">${az.reg}</div><div class="s">${az.tro} faltam · ${az.cx} por caixinha</div></div>
@@ -755,7 +759,8 @@ function move(d){const i=HOUSES.indexOf(DB.cur)+d;if(i>=0&&i<HOUSES.length)go(HO
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hide'),2200)}
 function afterMark(){const s=st(DB.cur);if(s.n===PTS.length)toast(s.k==='ok'?`Casa ${DB.cur} conforme ✓`:`Casa ${DB.cur} concluída · ${s.x} pendência${s.x>1?'s':''}`)}
 const A={
- go:b=>{if(b.dataset.m)DB.mod=b.dataset.m;go(b.dataset.h)},quad:b=>{CURQ=b.dataset.q;render()},prev:()=>move(-1),next:()=>move(1),
+ go:b=>{if(b.dataset.m)DB.mod=b.dataset.m;go(b.dataset.h)},quad:b=>{CURQ=b.dataset.q;render()},prev:()=>move(-1),next:()=>{const c=DB.cur,o=revH(c),rv=DB.mod==='pi'||DB.mod==='az';move(1);if(rv&&o.n&&!o.fim)toast('Casa '+c+' ficou sem concluir a vistoria')},
+ revFimC:b=>{const L=b.dataset.h?[b.dataset.h]:semConcluir();L.forEach(c=>{const h=ensure(c);h.rf=1;if(!h.data)h.data=today();if(!h.conf&&DB.conf)h.conf=DB.conf;h.upd=Date.now()});save();render();toast(L.length>1?L.length+' casas conclu\u00eddas':'Casa '+L[0]+' conclu\u00edda')},
  busca:()=>{const v=($('#busca').value||'').toUpperCase().replace(/[^A-D0-9]/g,'');const m=v.match(/^([A-D])0*(\d{1,2})$/);const c=m&&m[1]+m[2].padStart(2,'0');if(c&&HOUSES.includes(c))go(c);else toast('Casa não encontrada')},
  val:b=>{const k=b.dataset.v;setPt(DB.cur,SH,k);if(k==='X'||k==='C'){drawSheet()}else{closeSheet();afterMark()}},
  mot:b=>{const h=ensure(DB.cur),v=h.p[SH];if(!v)return;const m=b.dataset.m;v.m=v.m||[];v.m=v.m.includes(m)?v.m.filter(x=>x!==m):[...v.m,m];h.upd=Date.now();save();b.classList.toggle('on')},

@@ -1,5 +1,5 @@
 // Conferência de Caixinhas – funciona sem internet depois do primeiro acesso
-const CACHE = 'caixinhas-v4';
+const CACHE = 'caixinhas-v5';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/';
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
