@@ -590,7 +590,7 @@ function vConf(){
    <div><label for="fdata">Data da conferência</label><input type="date" id="fdata" value="${esc(h.data)}" data-f="data"></div>
    <div><label for="fconf">Conferente</label><input id="fconf" name="conferente-obra" autocomplete="off" value="${esc(h.conf||DB.conf)}" data-f="conf" placeholder="Seu nome" list="lconf"><datalist id="lconf">${[...new Set(Object.values(DB.houses).map(x=>x.conf).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
    <div class="full"><label for="fobs">Observações da casa</label><textarea id="fobs" data-f="obs" placeholder="Opcional">${esc(h.obs)}</textarea></div>
-   <div class="acts">${RV?`<button class="btn sm" data-a="revLimpar">Limpar revestimentos</button><span class="sp"></span><button class="btn ${o.fim?'':'tea'}" data-a="revFim">${o.fim?'↺ Reabrir vistoria':'✓ Concluir vistoria'}</button>`:`<button class="btn sm" data-a="limpar">Limpar caixinhas</button><span class="sp"></span><button class="btn tea" data-a="restOK">✓ Restantes OK</button>`}<button class="btn pri" data-a="next">Próxima casa ›</button></div>
+   <div class="acts"><button class="btn sm" data-a="hist">🕘 Histórico</button>${RV?`<button class="btn sm" data-a="revLimpar">Limpar revestimentos</button><span class="sp"></span><button class="btn ${o.fim?'':'tea'}" data-a="revFim">${o.fim?'↺ Reabrir vistoria':'✓ Concluir vistoria'}</button>`:`<button class="btn sm" data-a="limpar">Limpar caixinhas</button><span class="sp"></span><button class="btn tea" data-a="restOK">✓ Restantes OK</button>`}<button class="btn pri" data-a="next">Próxima casa ›</button></div>
   </div>
  </section></div>`}
 
@@ -741,7 +741,7 @@ function revList(){const L=[];revHouses().forEach(c=>{const h=H(c),r=h.r||{};
 /* ---------- folha de opção ---------- */
 let SH=null;
 function openPt(id){SH=id;drawSheet();$('#sheet').classList.remove('hide')}
-function closeSheet(){$('#sheet').classList.add('hide');SH=null;SHT=null;SYS=false;render()}
+function closeSheet(){$('#sheet').classList.add('hide');SH=null;SHT=null;SYS=false;HC=null;render()}
 function drawSheet(){const c=DB.cur,t=PT[SH],v=(H(c).p[SH]||{});
  $('#sheetbox').innerHTML=`<h3>${t.nome} · ${t.desc}</h3><div class="d">Casa ${lbl(c)} · altura de projeto ${t.h} m</div>
  <div class="opts">${Object.keys(VAL).map(k=>`<button class="opt ${k}${v.s===k?' on':''}" data-a="val" data-v="${k}">${VAL[k].t}<small>${VAL[k].d}</small></button>`).join('')}</div>
@@ -1007,7 +1007,7 @@ async function initSync(){if(!await loadLib()){setSync('nolib');return}
  sb.auth.onAuthStateChange((ev,s)=>{SESS=s;const id=s&&s.user&&s.user.id;
   if(id&&id!==uid){uid=id;setTimeout(afterLogin,0)}
   if(!s){uid=null;PERF=null;if(chan){sb.removeChannel(chan);chan=null}setSync('off')}})}
-function drawSync(){const b=$('#sheetbox');let h='<h3>☁ Sincronização</h3>';
+function drawSync(){if(HC)return;const b=$('#sheetbox');let h='<h3>☁ Sincronização</h3>';
  if(!sb)h+=`<div class="d">Para sincronizar é preciso internet. Os dados continuam salvos neste aparelho.</div><div class="foot"><span class="sp"></span><button class="btn" data-a="sRetry">Tentar de novo</button><button class="btn pri" data-a="closeSheet">Fechar</button></div>`;
  else if(!SESS)h+=`<div class="d">Entre com a sua conta para que as conferências fiquem iguais no celular e no computador. É a mesma conta do app de vistorias.</div>
   <div class="stabs"><button class="${STAB==='in'?'on':''}" data-a="sTab" data-t="in">Entrar</button><button class="${STAB==='up'?'on':''}" data-a="sTab" data-t="up">Criar conta</button></div>
@@ -1027,7 +1027,7 @@ function drawSync(){const b=$('#sheetbox');let h='<h3>☁ Sincronização</h3>';
 async function loadUsers(){if(!(PERF&&PERF.admin))return;const {data}=await sb.from('perfis').select('id,nome,email,status').order('solicitado_em',{ascending:false});USRS=data||[];if(SYS)drawSync()}
 const ERRS={'Invalid login credentials':'E-mail ou senha incorretos.','Email not confirmed':'Falta confirmar o e-mail: abra o link que o Supabase enviou e depois entre aqui.','User already registered':'Este e-mail já tem conta. Use “Entrar”.'};
 Object.assign(A,{
- syncUI:()=>{SYS=true;SMSG='';drawSync();$('#sheet').classList.remove('hide');if(SESS&&SYNC.st!=='pend'){doSync(true);loadUsers()}else if(SESS)afterLogin()},
+ syncUI:()=>{HC=null;SYS=true;SMSG='';drawSync();$('#sheet').classList.remove('hide');if(SESS&&SYNC.st!=='pend'){doSync(true);loadUsers()}else if(SESS)afterLogin()},
  sTab:b=>{STAB=b.dataset.t;SMSG='';drawSync()},
  sRetry:async()=>{await initSync();drawSync()},
  sGo:async()=>{const em=($('#semail').value||'').trim(),pw=$('#ssenha').value||'',nm=$('#snome')?$('#snome').value.trim():'';
@@ -1040,6 +1040,25 @@ Object.assign(A,{
  sOut:async()=>{if(dirty().length&&!confirm('Há casas ainda não enviadas. Sair mesmo assim? Elas continuam salvas neste aparelho.'))return;await sb.auth.signOut();USRS=null;drawSync()},
  sNow:()=>doSync(false),
  sAprov:async b=>{const {error}=await sb.rpc('definir_acesso',{p_id:b.dataset.id,p_status:b.dataset.s});if(error)toast(error.message);else{toast('Acesso atualizado');loadUsers()}}});
+// ---- Histórico da casa (tabela cx_hist, preenchida pelo próprio banco) ----
+let HC=null,HL=null,HE='';
+const hLimpo=h=>{const{rest,...r}=limpa(h);return canon(r)};
+function hResumo(c,d){const a=DB.houses[c];DB.houses[c]=d;let o;try{o=revH(c)}finally{if(a)DB.houses[c]=a;else delete DB.houses[c]}
+ return `${Object.keys(d.p||{}).length} caixinha(s) · ${o.pi.tot} piso(s) · ${o.az.tot} azulejo(s)${d.rf?' · vistoria concluída':''}`}
+function drawHist(){let h=`<h3>🕘 Histórico da casa ${HC}</h3><div class="d"><b>Agora:</b> ${hResumo(HC,JSON.parse(JSON.stringify({p:{},...H(HC)})))}</div>`;
+ if(HE)h+=`<div class="smsg e">${esc(HE)}</div>`;
+ else if(!HL)h+='<div class="smsg">Buscando versões…</div>';
+ else if(!HL.length)h+='<div class="smsg">Nenhuma versão anterior diferente da atual. As cópias começaram a ser guardadas em 16/12/2026.</div>';
+ else h+=`<div style="margin-top:10px;max-height:50vh;overflow:auto">${HL.map((r,i)=>`<div class="susr"><div class="grow"><b>${new Date(r.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</b> · ${esc(r.nome||'')}<br><small style="color:var(--mut)">${hResumo(HC,r.dados)}</small></div><button class="btn sm" data-a="histRest" data-i="${i}">Restaurar</button></div>`).join('')}</div>`;
+ $('#sheetbox').innerHTML=h+'<div class="foot"><span class="sp"></span><button class="btn pri" data-a="closeSheet">Fechar</button></div>'}
+async function loadHist(c){try{await doSync(true);const {data,error}=await sb.from('cx_hist').select('id,dados,nome,em').eq('obra',OBRA).eq('casa',c).order('id',{ascending:false}).limit(60);if(error)throw error;
+  if(HC!==c)return;let u=hLimpo(H(c));HL=data.filter(r=>{const k=hLimpo(r.dados);if(k===u)return false;u=k;return true})}
+ catch(e){if(HC!==c)return;HE='Não foi possível buscar o histórico. Confira a internet e tente de novo.'}
+ drawHist()}
+Object.assign(A,{
+ hist:()=>{if(!okUser()){toast('Entre na sua conta para ver o histórico');return}HC=DB.cur;HL=null;HE='';SYS=true;drawHist();$('#sheet').classList.remove('hide');loadHist(HC)},
+ histRest:b=>{const c=HC,r=HL&&HL[+b.dataset.i];if(!r)return;if(!confirm('Voltar a casa '+c+' para a versão de '+new Date(r.em).toLocaleString('pt-BR')+'? A versão atual fica guardada no histórico.'))return;
+  const d=JSON.parse(JSON.stringify(r.dados));d.p=d.p||{};d.rest=Date.now();d.upd=d.rest;DB.houses[c]=d;save();closeSheet();toast('Casa '+c+' restaurada');doSync(true)}});
 window.addEventListener('online',()=>doSync(true));window.addEventListener('offline',()=>{if(okUser())setSync('offline')});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')doSync(true)});
 setInterval(()=>doSync(true),60000);
