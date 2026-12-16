@@ -335,20 +335,16 @@ const COL={'':{f:'#fff',s:'#023D83',t:'#023D83',g:''},OK:{f:'#1f9d55',s:'#17804a
 /* ---------- dados ---------- */
 let DB;
 function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}
- if(!DB||!DB.houses){DB={houses:{},conf:'',cur:'D09'};seed();save(true);return}
- // casas de exemplo (folha impressa) que nunca foram mexidas não podem passar por cima de dados de outro aparelho
- const o=DB.houses;DB.houses={};seed();const S=DB.houses;DB.houses=o;
- for(const c in S){const a=o[c];if(a&&a.upd>1&&!a.r&&!a.rf&&!a.data&&!a.conf&&a.obs===S[c].obs&&JSON.stringify(a.p)===JSON.stringify(S[c].p))a.upd=1}}
+ if(!DB||!DB.houses)DB={houses:{},conf:'',cur:'A01'};
+ if(/@/.test(DB.conf||''))DB.conf='';
+ DB.sv=DB.sv||{};
+ if(!DB.base){DB.base={};
+  // casas de exemplo das versoes antigas que nunca foram ao servidor: fora
+  const E='Lan\u00e7ado da folha impressa (caixas altas n\u00e3o marcadas no papel).';
+  for(const c of['D09','D10','D11','D12']){const h=DB.houses[c];if(h&&!DB.sv[c]&&(h.obs||'').endsWith(E)){h.p={};h.obs='';h.conf='';if(!Object.keys(h.r||{}).length)delete DB.houses[c]}}
+  for(const c in DB.houses)if(DB.sv[c]&&(DB.houses[c].upd||0)<=DB.sv[c])DB.base[c]=hcan(DB.houses[c]);
+  save(true)}}
 function save(noSync){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('Não foi possível salvar neste navegador')}if(!noSync)schedSync()}
-function seed(){
- const o=(a)=>{const p={};PTS.forEach((t,i)=>{if(a[i])p[t.id]={s:a[i]}});return p};
- const nota='Lançado da folha impressa (caixas altas não marcadas no papel).';
- DB.houses.D09={p:o(['X','OK','','','OK','OK','OK','OK','']),data:'',conf:'',obs:'COZ 1: parafuso ok. '+nota};
- DB.houses.D10={p:o(['X','OK','','','X','X','X','X','']),data:'',conf:'',obs:nota};
- DB.houses.D11={p:o(['X','OK','','','OK','OK','OK','OK','']),data:'',conf:'',obs:nota};
- DB.houses.D12={p:o(['OK','OK','','','OK','OK','OK','OK','']),data:'',conf:'',obs:nota};
- for(const c of ['D09','D10','D11','D12'])DB.houses[c].upd=1;
-}
 const H=c=>DB.houses[c]||{p:{},data:'',conf:'',obs:''};
 function ensure(c){if(!DB.houses[c])DB.houses[c]={p:{},data:'',conf:'',obs:''};return DB.houses[c]}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -592,7 +588,7 @@ function vConf(){
   ${RV?vRevBody(c):`<div class="elevs">${ELEV.map(e=>`<div class="card elev-card"><div class="tt"><span class="tag ${e.amb}">${e.amb}</span>${e.tit.split(' · ')[1]||e.tit}</div>${svgElev(e,c,true)}</div>`).join('')}</div>`}
   <div class="card meta">
    <div><label for="fdata">Data da conferência</label><input type="date" id="fdata" value="${esc(h.data)}" data-f="data"></div>
-   <div><label for="fconf">Conferente</label><input id="fconf" value="${esc(h.conf||DB.conf)}" data-f="conf" placeholder="Seu nome" list="lconf"><datalist id="lconf">${[...new Set(Object.values(DB.houses).map(x=>x.conf).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+   <div><label for="fconf">Conferente</label><input id="fconf" name="conferente-obra" autocomplete="off" value="${esc(h.conf||DB.conf)}" data-f="conf" placeholder="Seu nome" list="lconf"><datalist id="lconf">${[...new Set(Object.values(DB.houses).map(x=>x.conf).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
    <div class="full"><label for="fobs">Observações da casa</label><textarea id="fobs" data-f="obs" placeholder="Opcional">${esc(h.obs)}</textarea></div>
    <div class="acts">${RV?`<button class="btn sm" data-a="revLimpar">Limpar revestimentos</button><span class="sp"></span><button class="btn ${o.fim?'':'tea'}" data-a="revFim">${o.fim?'↺ Reabrir vistoria':'✓ Concluir vistoria'}</button>`:`<button class="btn sm" data-a="limpar">Limpar caixinhas</button><span class="sp"></span><button class="btn tea" data-a="restOK">✓ Restantes OK</button>`}<button class="btn pri" data-a="next">Próxima casa ›</button></div>
   </div>
@@ -792,7 +788,7 @@ document.addEventListener('keydown',e=>{
  if(SH&&!e.target.matches('input,textarea')){const k={o:'OK',x:'X',c:'C',n:'NA'}[e.key.toLowerCase()];if(k){A.val({dataset:{v:k}})}}
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-pt]')){e.preventDefault();openPt(e.target.dataset.pt)}
  if(e.key==='Enter'&&e.target.id==='busca')A.busca()});
-document.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const h=ensure(DB.cur);h[f]=e.target.value;if(f==='conf')DB.conf=e.target.value;h.upd=Date.now();save()});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;if(SYS||(f==='conf'&&/@/.test(e.target.value))){const h=H(DB.cur);e.target.value=h[f]||'';return}const h=ensure(DB.cur);h[f]=e.target.value;if(f==='conf')DB.conf=e.target.value;h.upd=Date.now();save()});
 document.addEventListener('change',e=>{const k=e.target.dataset.par;if(!k)return;const[m,f]=k.split('.'),v=parseFloat(String(e.target.value).replace(',','.'));
  if(isNaN(v)||v<0){toast('Valor inválido');render();return}DB.par=DB.par||{};DB.par[m]=DB.par[m]||{};DB.par[m][f]=v;DB.parU=Date.now();save();render()});
 $('#imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.houses)throw 0;let n=0;
@@ -951,25 +947,48 @@ const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 const OBRA='137',TB='cx_casas';
 let sb=null,SESS=null,PERF=null,SYNC={st:'off',msg:''},SYS=false,STAB='in',SMSG='',syncing=false,again=false,syncT=null,chan=null,USRS=null;
 function loadLib(){return new Promise(r=>{if(window.supabase)return r(true);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.crossOrigin='anonymous';s.onload=()=>r(!!window.supabase);s.onerror=()=>{s.remove();r(false)};document.head.appendChild(s)})}
-function dirty(){const sv=DB.sv||{},L=Object.keys(DB.houses).filter(c=>(DB.houses[c].upd||0)>(sv[c]||0));if((DB.parU||0)>(sv._par||0))L.push('_par');return L}
+// DB.base[casa] = última versão igual à do servidor (texto canônico); DB.sv[casa] = número dessa versão.
+// Quando dois aparelhos mexem na mesma casa, junta marcação por marcação em vez de trocar a casa inteira.
+function canon(o){if(Array.isArray(o))return'['+o.map(canon).join(',')+']';if(o&&typeof o==='object')return'{'+Object.keys(o).sort().filter(k=>{const v=o[k];return!(v==null||v===''||v===0||(typeof v==='object'&&!Object.keys(v).length))}).map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}';return JSON.stringify(o)}
+function limpa(h){const{upd,...r}=h||{};return r}
+const hcan=h=>canon(limpa(h));
+function dirty(){const sv=DB.sv||{},B=DB.base||{},L=Object.keys(DB.houses).filter(c=>hcan(DB.houses[c])!==(B[c]||'{}'));if((DB.parU||0)>(sv._par||0))L.push('_par');return L}
+function junta(base,loc,srv){const B=base?JSON.parse(base):null,out=JSON.parse(JSON.stringify(srv||{})),J=v=>v===undefined?'':canon(v);
+ for(const k of['p','r']){const l=loc[k]||{},b=(B&&B[k])||{},s=out[k]=out[k]||{};
+  for(const id of new Set([...Object.keys(l),...Object.keys(b)])){if(J(l[id])===J(b[id]))continue;
+   if(!B){if(s[id]===undefined)s[id]=l[id]}else if(l[id]===undefined)delete s[id];else s[id]=l[id]}}
+ for(const k of['data','conf','obs','rf']){const l=loc[k]||'',b=(B&&B[k])||'';if(l===b)continue;if(!B){if(!out[k])out[k]=loc[k]}else if(l)out[k]=loc[k];else delete out[k]}
+ return out}
 const hm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 function setSync(st,msg){SYNC={st,msg:msg||''};const b=$('#sync');if(!b)return;const n=dirty().length;
  const T={off:'Entrar',busy:'Sincronizando…',ok:'Sincronizado'+(DB.lt?' '+hm(DB.lt):''),offline:'Sem internet'+(n?' · '+n:''),pend:'Aguardando aprovação',err:'Erro ao sincronizar',nolib:'Sem conexão'}[st]||st;
  b.className='sync s-'+(st==='nolib'?'offline':st);b.querySelector('span').textContent=T;b.title=msg||'Sincronização entre aparelhos';if(SYS)drawSync()}
 function schedSync(){if(!sb||!SESS||!dirty().length)return;clearTimeout(syncT);syncT=setTimeout(()=>doSync(true),1500)}
 function softRender(){const a=document.activeElement;if(SH||SHT||SYS||(a&&a.matches&&a.matches('#main input,#main textarea')))return;const y=window.scrollY;render();window.scrollTo(0,y)}
-function applyRow(r){DB.sv=DB.sv||{};const sv=DB.sv[r.casa]||0;let ch=0;
- if(r.casa==='_par'){if(r.upd>(DB.parU||0)){if(r.dados&&Object.keys(r.dados).length)DB.par=r.dados;else delete DB.par;DB.parU=r.upd;ch=1}}
- else if(HOUSES.includes(r.casa)){const h=DB.houses[r.casa];if(!h||r.upd>(h.upd||0)){DB.houses[r.casa]=r.dados;ch=1}}
- DB.sv[r.casa]=Math.max(sv,r.upd);return ch}
+function applyRow(r){DB.sv=DB.sv||{};DB.base=DB.base||{};const c=r.casa,sv=DB.sv[c]||0;let ch=0;
+ if(c==='_par'){if(r.upd>(DB.parU||0)){if(r.dados&&Object.keys(r.dados).length)DB.par=r.dados;else delete DB.par;DB.parU=r.upd;ch=1}DB.sv[c]=Math.max(sv,r.upd);return ch}
+ if(!HOUSES.includes(c)||(DB.base[c]&&r.upd<=sv))return 0;
+ const h=DB.houses[c],n=h?junta(DB.base[c],h,r.dados):JSON.parse(JSON.stringify(r.dados));n.p=n.p||{};n.upd=r.upd;
+ ch=!h||hcan(h)!==hcan(n)?1:0;DB.houses[c]=n;DB.base[c]=hcan(r.dados);DB.sv[c]=r.upd;return ch}
 async function pull(){let from=DB.ls||'1970-01-01T00:00:00Z',n=0;
  for(;;){const {data,error}=await sb.from(TB).select('casa,dados,upd,sync_at').eq('obra',OBRA).gt('sync_at',from).order('sync_at').limit(500);if(error)throw error;
   for(const r of data){n+=applyRow(r);from=r.sync_at}if(data.length<500)break}
  DB.ls=from;return n}
-async function push(){const L=dirty();if(!L.length)return 0;const nome=(PERF&&PERF.nome)||DB.conf||'';DB.sv=DB.sv||{};
- const rows=L.map(c=>c==='_par'?{obra:OBRA,casa:'_par',dados:DB.par||{},upd:DB.parU,atualizado_nome:nome}:{obra:OBRA,casa:c,dados:JSON.parse(JSON.stringify(DB.houses[c])),upd:DB.houses[c].upd||0,atualizado_nome:nome});
- for(let i=0;i<rows.length;i+=100){const ch=rows.slice(i,i+100);const {error}=await sb.from(TB).upsert(ch,{onConflict:'obra,casa'});if(error)throw error;ch.forEach(r=>DB.sv[r.casa]=Math.max(DB.sv[r.casa]||0,r.upd))}
- return rows.length}
+// só grava se o servidor ainda estiver na versão que este aparelho conhece; senão busca, junta e tenta de novo
+async function pushCasa(c,nome){for(let i=0;i<6;i++){
+  if(hcan(DB.houses[c])===(DB.base[c]||'{}'))return;
+  const sv=DB.sv[c]||0,snap=JSON.parse(JSON.stringify(DB.houses[c])),u=Math.max(Date.now(),sv+1);snap.upd=u;
+  const row={obra:OBRA,casa:c,dados:snap,upd:u,atualizado_nome:nome};let ok=false;
+  if(DB.base[c]){const {data,error}=await sb.from(TB).update(row).eq('obra',OBRA).eq('casa',c).eq('upd',sv).select('casa');if(error)throw error;ok=data.length>0}
+  else{const {error}=await sb.from(TB).insert(row);if(error&&error.code!=='23505')throw error;ok=!error}
+  if(ok){if((DB.sv[c]||0)<u){DB.base[c]=hcan(snap);DB.sv[c]=u}return}
+  const {data,error}=await sb.from(TB).select('casa,dados,upd,sync_at').eq('obra',OBRA).eq('casa',c).maybeSingle();if(error)throw error;
+  if(data)applyRow(data);else{delete DB.base[c];delete DB.sv[c]}}
+ throw new Error('Casa '+c+' está sendo alterada em outro aparelho; tentando de novo em instantes')}
+async function push(){const L=dirty();if(!L.length)return 0;const nome=(PERF&&PERF.nome)||DB.conf||'';DB.sv=DB.sv||{};DB.base=DB.base||{};
+ for(const c of L){if(c!=='_par'){await pushCasa(c,nome);continue}
+  const u=DB.parU,{error}=await sb.from(TB).upsert([{obra:OBRA,casa:c,dados:DB.par||{},upd:u,atualizado_nome:nome}],{onConflict:'obra,casa'});if(error)throw error;DB.sv._par=u}
+ return L.length}
 const okUser=()=>sb&&SESS&&PERF&&PERF.status==='aprovado';
 async function doSync(quiet){if(!okUser())return;if(syncing){again=true;return}if(!navigator.onLine){setSync('offline');return}
  syncing=true;setSync('busy');let n=0,m=0;
@@ -992,9 +1011,9 @@ function drawSync(){const b=$('#sheetbox');let h='<h3>☁ Sincronização</h3>';
  if(!sb)h+=`<div class="d">Para sincronizar é preciso internet. Os dados continuam salvos neste aparelho.</div><div class="foot"><span class="sp"></span><button class="btn" data-a="sRetry">Tentar de novo</button><button class="btn pri" data-a="closeSheet">Fechar</button></div>`;
  else if(!SESS)h+=`<div class="d">Entre com a sua conta para que as conferências fiquem iguais no celular e no computador. É a mesma conta do app de vistorias.</div>
   <div class="stabs"><button class="${STAB==='in'?'on':''}" data-a="sTab" data-t="in">Entrar</button><button class="${STAB==='up'?'on':''}" data-a="sTab" data-t="up">Criar conta</button></div>
-  <div class="sform">${STAB==='up'?'<div><label for="snome">Nome</label><input id="snome" autocomplete="name"></div>':''}
-  <div><label for="semail">E-mail</label><input id="semail" type="email" autocomplete="email" inputmode="email"></div>
-  <div><label for="ssenha">Senha${STAB==='up'?' (mínimo 6 caracteres)':''}</label><input id="ssenha" type="password" autocomplete="${STAB==='up'?'new-password':'current-password'}"></div></div>
+  <form class="sform" onsubmit="return false">${STAB==='up'?'<div><label for="snome">Nome</label><input id="snome" autocomplete="name"></div>':''}
+  <div><label for="semail">E-mail</label><input id="semail" type="email" name="username" autocomplete="username" inputmode="email"></div>
+  <div><label for="ssenha">Senha${STAB==='up'?' (mínimo 6 caracteres)':''}</label><input id="ssenha" type="password" autocomplete="${STAB==='up'?'new-password':'current-password'}"></div></form>
   ${SMSG?`<div class="smsg${SMSG[0]==='!'?' e':''}">${esc(SMSG.replace(/^!/,''))}</div>`:''}
   ${STAB==='up'?'<div class="d" style="margin-top:10px">A primeira conta criada vira a administradora. As próximas precisam ser aprovadas por ela.</div>':''}
   <div class="foot"><button class="btn sm" data-a="closeSheet">Agora não</button><span class="sp"></span><button class="btn pri" data-a="sGo">${STAB==='up'?'Criar conta':'Entrar'}</button></div>`;
